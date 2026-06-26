@@ -1,0 +1,23 @@
+@model HierarchyApp.Web.Models.EmpleadoNodo
+
+<li class="tree-node">
+    <div class="node-card">
+        <span class="node-id">#@Model.Id</span>
+        <span class="node-puesto">@Model.Puesto</span>
+        <span class="node-nombre">@Model.Nombre</span>
+        <div class="node-actions">
+            <a asp-action="Edit"   asp-route-id="@Model.Id" class="btn btn-sm btn-warning">✏️ Editar</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-sm btn-danger">🗑️ Eliminar</a>
+        </div>
+    </div>
+
+    @if (Model.Hijos.Any())
+    {
+        <ul>
+            @foreach (var hijo in Model.Hijos)
+            {
+                @await Html.PartialAsync("_NodoPartial", hijo)
+            }
+        </ul>
+    }
+</li>

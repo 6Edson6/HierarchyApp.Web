@@ -1,0 +1,28 @@
+@model HierarchyApp.Web.Models.Empleado
+@{
+    ViewData["Title"] = "Eliminar Empleado";
+}
+
+<div class="page-header">
+    <h1>🗑️ Eliminar Empleado</h1>
+    <a asp-action="Index" class="btn btn-secondary">← Volver</a>
+</div>
+
+<div class="form-card danger-card">
+    <p>¿Está seguro que desea eliminar al siguiente empleado?</p>
+
+    <table class="info-table">
+        <tr><th>ID</th><td>@Model.Id</td></tr>
+        <tr><th>Nombre</th><td>@Model.Nombre</td></tr>
+        <tr><th>Puesto</th><td>@Model.Puesto</td></tr>
+        <tr><th>ID Jefe</th><td>@(Model.IdJefe?.ToString() ?? "— Ninguno —")</td></tr>
+    </table>
+
+    <p class="warning-text">⚠️ Los empleados subordinados serán reasignados al jefe del empleado eliminado.</p>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

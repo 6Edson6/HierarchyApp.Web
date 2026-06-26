@@ -1,0 +1,25 @@
+@model List<HierarchyApp.Web.Models.EmpleadoNodo>
+@{
+    ViewData["Title"] = "Árbol Jerárquico";
+}
+
+<div class="page-header">
+    <h1>🌳 Árbol Jerárquico de Empleados</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Nuevo Empleado</a>
+</div>
+
+<div class="tree-container">
+    @if (Model.Count == 0)
+    {
+        <p class="empty-msg">No hay empleados registrados.</p>
+    }
+    else
+    {
+        <ul class="tree">
+            @foreach (var nodo in Model)
+            {
+                @await Html.PartialAsync("_NodoPartial", nodo)
+            }
+        </ul>
+    }
+</div>
